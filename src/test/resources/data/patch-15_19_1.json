@@ -1,0 +1,113 @@
+{
+    "items": [
+        {
+            "apiName": "TFT_Item_Deathblade",
+            "associatedTraits": [],
+            "composition": [
+                "TFT_Item_BFSword",
+                "TFT_Item_BFSword"
+            ],
+            "desc": "<tftitemrules>Elle procure un sentiment de paix à son porteur...",
+            "effects": {
+                "AD": 0.550000011920929
+            },
+            "from": null,
+            "icon": "ASSETS/Maps/TFT/Icons/Items/Hexcore/TFT_Item_Deathblade.TFT_Set13.tex",
+            "id": null,
+            "incompatibleTraits": [],
+            "name": "Lame funeste",
+            "tags": [
+                "{7ea41d13}"
+            ],
+            "unique": false
+        },
+        {
+            "apiName": "TFT10_Augment_FullyAdapted",
+            "associatedTraits": [],
+            "composition": [],
+            "desc": "Vous gagnez un Casque adaptatif. Les champions équipés de cet objet gagnent les deux effets.",
+            "effects": {},
+            "from": null,
+            "icon": "ASSETS/Maps/TFT/Icons/Augments/Hexcore/Fully-Adapted-II.tex",
+            "id": null,
+            "incompatibleTraits": [],
+            "name": "Adaptation totale",
+            "tags": [
+                "{ce1fd21c}"
+            ],
+            "unique": false
+        }
+    ],
+    "setData": [
+        {
+            "augments": [
+                "TFT10_Augment_FullyAdapted"
+            ],
+            "champions": [
+                {
+                    "ability": {
+                        "desc": "Naafiri gagne un bouclier de <TFTBonus>@FinalShield@ (%i:scaleAP%)</TFTBonus> PV.",
+                        "icon": "ASSETS/Characters/TFT15_Naafiri/HUD/Icons2D/Icons_TFT15_Naafiri_E.TFT_Set15.tex",
+                        "name": "Mort tournoyante",
+                        "variables": [
+                            {
+                                "name": "ADDamage",
+                                "value": [
+                                    4.0,
+                                    150.0,
+                                    225.0,
+                                    340.0,
+                                    475.0
+                                ]
+                            }
+                        ]
+                    },
+                    "apiName": "TFT15_Naafiri",
+                    "characterName": "TFT15_Naafiri",
+                    "cost": 1,
+                    "icon": "ASSETS/Characters/TFT15_Naafiri/Skins/Base/Images/TFT15_Naafiri.TFT_Set15.tex",
+                    "name": "Naafiri",
+                    "role": "ADFighter",
+                    "squareIcon": "ASSETS/Characters/TFT15_Naafiri/Skins/Base/Images/TFT15_Naafiri_Mobile.TFT_Set15.tex",
+                    "stats": {
+                        "armor": 45.0
+                    },
+                    "tileIcon": "ASSETS/Characters/TFT15_Naafiri/HUD/TFT15_Naafiri_Square.TFT_Set15.tex",
+                    "traits": [
+                        "Combattant spirituel",
+                        "Colosse"
+                    ]
+                }
+            ],
+            "items": [
+                "TFT_Item_Deathblade"
+            ],
+            "mutator": "TFTSet15",
+            "name": "Set15",
+            "number": 15,
+            "traits": [
+                {
+                    "apiName": "TFT15_Destroyer",
+                    "desc": "Les Exécuteurs gagnent des chances de coup critique et des dégâts critiques.",
+                    "effects": [
+                        {
+                            "maxUnits": 3,
+                            "minUnits": 2,
+                            "style": 1,
+                            "variables": {
+                                "CritAmpPercent": 10.0
+                            }
+                        }
+                    ],
+                    "icon": "ASSETS/UX/TraitIcons/Trait_Icon_15_Destroyer.TFT_Set15.tex",
+                    "name": "Exécuteur"
+                }
+            ]
+        },
+        {
+            "mutator": "TFTSet14",
+            "name": "Set14",
+            "number": 14
+        }
+    ]
+}

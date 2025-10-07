@@ -1,0 +1,6 @@
+server:
+  port: 8080
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_DATABASE_URL}TeamfightTactics

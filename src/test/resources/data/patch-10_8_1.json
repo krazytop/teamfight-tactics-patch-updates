@@ -1,0 +1,74 @@
+{
+    "items": [
+        {
+            "desc": "Octroie +@APPercentAmp@% d'amplification de la puissance des sorts.",
+            "effects": {
+                "AP": 40
+            },
+            "from": [
+                3,
+                3
+            ],
+            "icon": "ASSETS/Maps/Particles/TFT/TFT_Item_RabadonsDeathcap.dds",
+            "id": 33,
+            "name": "Coiffe de Rabadon"
+        }
+    ],
+    "sets": {
+        "3": {
+            "champions": [
+                {
+                    "ability": {
+                        "desc": "Naafiri gagne un bouclier de <TFTBonus>@FinalShield@ (%i:scaleAP%)</TFTBonus> PV.",
+                        "icon": "ASSETS/Characters/TFT15_Naafiri/HUD/Icons2D/Icons_TFT15_Naafiri_E.TFT_Set15.tex",
+                        "name": "Mort tournoyante",
+                        "variables": [
+                            {
+                                "name": "ADDamage",
+                                "value": [
+                                    4.0,
+                                    150.0,
+                                    225.0,
+                                    340.0,
+                                    475.0
+                                ]
+                            }
+                        ]
+                    },
+                    "apiName": "TFT15_Naafiri",
+                    "characterName": "TFT15_Naafiri",
+                    "cost": 1,
+                    "icon": "ASSETS/UX/TFT/ChampionSplashes/TFT15_Naafiri.TFT_Set15.dds",
+                    "name": "Naafiri",
+                    "role": "ADFighter",
+                    "stats": {
+                        "armor": 45.0
+                    },
+                    "traits": [
+                        "Combattant spirituel",
+                        "Colosse"
+                    ]
+                }
+            ],
+            "name": "Galaxies",
+            "traits": [
+                {
+                    "apiName": "TFT15_Destroyer",
+                    "desc": "Les Exécuteurs gagnent des chances de coup critique et des dégâts critiques.",
+                    "effects": [
+                        {
+                            "maxUnits": 3,
+                            "minUnits": 2,
+                            "style": 1,
+                            "variables": {
+                                "CritAmpPercent": 10.0
+                            }
+                        }
+                    ],
+                    "icon": "ASSETS/UX/TraitIcons/Trait_Icon_15_Destroyer.TFT_Set15.tex",
+                    "name": "Exécuteur"
+                }
+            ]
+        }
+    }
+}
