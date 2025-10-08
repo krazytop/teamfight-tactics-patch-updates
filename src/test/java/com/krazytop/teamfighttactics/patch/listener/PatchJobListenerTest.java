@@ -13,7 +13,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.batch.core.BatchStatus;
 import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.item.ExecutionContext;
 
@@ -49,7 +48,6 @@ class PatchJobListenerTest {
 
         when(jobExecution.getExecutionContext()).thenReturn(executionContext);
         when(executionContext.get("newPatchesMetadata")).thenReturn(List.of(newPatchMetadata));
-        when(jobExecution.getStatus()).thenReturn(BatchStatus.COMPLETED);
         when(patchService.getCurrentPatchVersion()).thenReturn("15.1");
         when(patchRepository.findLatestPatch()).thenReturn(latestPatch);
 
@@ -65,41 +63,19 @@ class PatchJobListenerTest {
 
     @Test
     void afterJob_Exception() throws IOException, URISyntaxException {
-        Patch latestPatch = Patch.builder().patchId("15.1").set(15).build();
-
         when(jobExecution.getExecutionContext()).thenReturn(executionContext);
         when(executionContext.get("newPatchesMetadata")).thenReturn(List.of(newPatchMetadata));
-        when(jobExecution.getStatus()).thenReturn(BatchStatus.COMPLETED);
         when(patchService.getCurrentPatchVersion()).thenThrow(new IOException());
-        when(patchRepository.findLatestPatch()).thenReturn(latestPatch);
 
         patchJobListener.afterJob(jobExecution);
 
-        ArgumentCaptor<Metadata> captor = ArgumentCaptor.forClass(Metadata.class);
-        verify(metadataRepository).save(captor.capture());
-
-        Metadata savedMetadata = captor.getValue();
-        assertThat(savedMetadata.getCurrentPatch()).isEqualTo("15.1");
-        assertThat(savedMetadata.getCurrentSet()).isEqualTo(15);
-    }
-
-    @Test
-    void afterJob_NotCompleted() {
-        when(jobExecution.getExecutionContext()).thenReturn(executionContext);
-        when(jobExecution.getStatus()).thenReturn(BatchStatus.FAILED);
-
-        patchJobListener.afterJob(jobExecution);
-
-        verifyNoInteractions(metadataRepository);
-        verifyNoInteractions(patchRepository);
-        verifyNoInteractions(patchService);
+        verify(metadataRepository, never()).save(any());
     }
 
     @Test
     void afterJob_NoNewPatches() {
         when(jobExecution.getExecutionContext()).thenReturn(executionContext);
         when(executionContext.get("newPatchesMetadata")).thenReturn(List.of());
-        when(jobExecution.getStatus()).thenReturn(BatchStatus.COMPLETED);
 
         patchJobListener.afterJob(jobExecution);
 

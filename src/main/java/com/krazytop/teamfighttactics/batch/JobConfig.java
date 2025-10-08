@@ -17,6 +17,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.MongoTransactionManager;
 
+import java.io.FileNotFoundException;
+
 import static com.krazytop.teamfighttactics.service.PatchService.SUPPORTED_LANGUAGES;
 
 @Configuration
@@ -31,6 +33,9 @@ public class JobConfig {
                 .reader(patchItemReader)
                 .processor(patchItemProcessor)
                 .writer(patchItemWriter)
+                .faultTolerant()
+                .skip(FileNotFoundException.class)
+                .skipLimit(1)
                 .build();
     }
 
